@@ -5,6 +5,32 @@ and the versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-07
+
+**`asset/vanilla` has to be generated again.**
+
+### Changed
+
+- Support the DLC patches (`dlc_patch`) of each game build.
+  - Diffs take other generations of the same-named stream files into account.
+  - The patches are read from `FiveM.app/data/game-storage` when the vanilla archive is generated.
+- YBNs support generations.
+- Removing all near entities also removes their distant (LOD) entities.
+- Occlude model diffs are taken one triangle at a time.
+- Improve the NUI's marker (OBB) drawing.
+  - Occlude models and selected items are seen through walls.
+  - Items removed by the user's edits still show their kind of diff.
+  - Removed items are hidden by default for visibility, and shown by the sync bar's `Removed` toggle.
+- The item lists leave out the items resources remove unless the `Removed` kind is searched.
+- The server console logs the counts of the resources a merge restarts, instead of each one.
+- The profiler's network view shows each stream with its progress, summary and frames.
+
+### Fixed
+
+- LOD parent references were liable to break when GUIDs were duplicated.
+- The resources page no longer times out on its first opening with many resources installed.
+- Entities and the other stream items load asynchronously as well.
+
 ## [1.0.0] - 2026-11-20
 
 This is the first official version !!
